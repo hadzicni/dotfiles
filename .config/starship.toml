@@ -13,18 +13,17 @@ $git_branch\
 $git_state\
 $git_status\
 $git_metrics\
-$python\
 $jobs\
 $line_break\
 $character"""
 
 right_format = "$status$cmd_duration$time"
 
-# Badge shown only inside an SSH session
+# Badge shown only inside an SSH session (rounded pill with icon)
 [custom.ssh]
 when = '[ -n "$SSH_CONNECTION" ]'
 command = 'echo SSH'
-format = "[ $output ](bold bg:orange fg:black) "
+format = "[\ue0b6](fg:orange)[\uf108 $output](bold bg:orange fg:black)[\ue0b4](fg:orange) "
 
 [os]
 disabled = false
@@ -79,13 +78,6 @@ disabled = false
 format = "([+$added]($added_style) )([-$deleted]($deleted_style) )"
 added_style = "green"
 deleted_style = "red"
-
-[python]
-format = "([\ue73c $virtualenv]($style) )"
-style = "yellow"
-detect_extensions = []
-detect_files = []
-detect_folders = []
 
 [jobs]
 format = "[$symbol$number]($style) "
