@@ -4,7 +4,7 @@ palette = "graphite"
 add_newline = true
 
 format = """
-${custom.ssh}\
+${env_var.SSH_CONNECTION}\
 $os\
 $username\
 $hostname\
@@ -20,10 +20,9 @@ $character"""
 right_format = "$status$cmd_duration$time"
 
 # Badge shown only inside an SSH session (rounded pill with icon)
-[custom.ssh]
-when = '[ -n "$SSH_CONNECTION" ]'
-command = 'echo SSH'
-format = "[\ue0b6](fg:orange)[\uf108 $output](bold bg:orange fg:black)[\ue0b4](fg:orange) "
+[env_var.SSH_CONNECTION]
+variable = "SSH_CONNECTION"
+format = "[\ue0b6](fg:orange)[\uf108 SSH](bold bg:orange fg:black)[\ue0b4](fg:orange) "
 
 [os]
 disabled = false
