@@ -4,6 +4,7 @@ palette = "graphite"
 add_newline = true
 
 format = """
+${custom.ssh}\
 $os\
 $username\
 $hostname\
@@ -18,6 +19,12 @@ $line_break\
 $character"""
 
 right_format = "$status$cmd_duration$time"
+
+# Badge shown only inside an SSH session
+[custom.ssh]
+when = '[ -n "$SSH_CONNECTION" ]'
+command = 'echo SSH'
+format = "[ $output ](bold bg:orange fg:black) "
 
 [os]
 disabled = false
